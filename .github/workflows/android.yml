@@ -86,6 +86,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: informes
           path: |
             build.log
@@ -98,6 +99,7 @@ jobs:
       - name: APK release
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: telepropia-release-firma-${{ env.FIRMA }}
           path: app/build/outputs/apk/release/*.apk
 
@@ -145,6 +147,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: capturas-e2e
           path: ${{ runner.temp }}/capturas
           if-no-files-found: ignore
@@ -191,6 +194,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: capturas-escritorio
           path: ${{ runner.temp }}/capturas-escritorio
           if-no-files-found: ignore
@@ -239,6 +243,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: ${{ matrix.name }}
           path: ${{ matrix.bundle }}
           if-no-files-found: error
